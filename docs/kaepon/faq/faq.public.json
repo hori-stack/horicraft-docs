@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "product": "かえポン！",
+    "currentVersion": "v1.0.5",
+    "v2Status": "v2.0.0-beta.1（開発中・ALCOM/VPM対応予定）",
+    "boothUrl": "https://horicraft.booth.pm/items/8319416",
+    "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
+    "updatedAt": "2026-12-13"
+  },
+  "items": [
+    {
+      "id": "FAQ-01",
+      "category": "はじめかた・基本",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "自分で Prefab Variant を作るのと、何がちがいますか？",
+      "answer": "基本の仕組みは Unity の Prefab Variant と同じなので、慣れていて手動で作れる方は同じ環境を自力でも組めます。かえポン！を使うと、衣装ごとのシーン・フォルダ・マテリアル複製をまとめて自動で作れるほか、サムネイルの自動撮影や一覧管理、アップロード時の名前・サムネイル自動入力までセットで楽になります。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "Prefab Variant",
+        "手動",
+        "違い",
+        "メリット",
+        "サムネ",
+        "自動撮影",
+        "アップロード"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-02",
+      "category": "移行・引っ越し",
+      "targetVersion": "v1.0.5（v2で既存Variant取込対応予定）",
+      "question": "すでに改変済みのアバターがたくさんあります。全部移行しないとダメですか？自作の Prefab Variant をそのまま衣装として取り込めますか？",
+      "answer": "全部を移行しなくても大丈夫です。これから新しく作る改変からかえポン！を使うだけでも、十分に管理が楽になります。また、お気に入りの改変済みアバター 1 体を Base（共通の土台）として取り込む「改変済みデータの移行」機能があるので、よく着せ替えるベースがある方にもおすすめです。",
+      "warning": "現行の BOOTH 版（v1.0.5）には、すでに自作した Prefab Variant の親子構造をそのまま衣装（子）として取り込む機能はありません。開発中の次世代版（v2）にて既存 Variant のスマート取り込み機能に対応予定です。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "既存改変",
+        "移行",
+        "Prefab Variant",
+        "取り込み",
+        "親子",
+        "v2",
+        "ALCOM"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-03",
+      "category": "移行・引っ越し",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "別の Unity プロジェクトにある改変済みアバターを持ってこられますか？",
+      "answer": "はい、持ってこられます。ただし、その改変で使っているアバター本体・衣装・髪型・ギミックなどのアセットは、新しいプロジェクト側にもあらかじめすべて入れておく必要があります。準備ができたら、元のプロジェクトから改変済みアバターを Prefab として持ち込み、新しいプロジェクトで見た目や参照が正しく読み込まれている状態にしてから、かえポン！の「改変済みデータの移行」で Base として取り込んでください（Project の Prefab でも、Hierarchy に置いたアバターでも取り込めます）。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "別プロジェクト",
+        "引っ越し",
+        "持ち込み",
+        "Prefab",
+        "移行",
+        "Unity"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-04",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "親（Base）と子（衣装）で、シェイプキーやサイズ、肌・メイク・瞳のテクスチャ、ギミックを変えるとどこに影響しますか？",
+      "answer": "親（Base）で変更して保存した内容（髪型・ギミック・顔や体の調整など）は、その Base から作ったすべての衣装にまとめて反映されます（ただし、衣装側ですでに個別に上書きしている項目は衣装側が優先されます）。一方で、子（衣装側）で変えた内容はその衣装だけの変更になり、親やほかの衣装には影響しません。また、初期設定でオンになっている「マテリアルを複製して完全に独立させる」のまま衣装を作っていれば、アバター本体の肌・メイク・瞳などのテクスチャも衣装ごとに独立して変えられます（あとから着せた衣装専用のマテリアルは自動複製の対象外です）。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "Base",
+        "親",
+        "子",
+        "シェイプキー",
+        "サイズ",
+        "テクスチャ",
+        "マテリアル",
+        "肌",
+        "メイク",
+        "瞳",
+        "ギミック"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-05",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "「作業するアバター」の表示名はあとから変えられますか？（表情別などで管理したいです）",
+      "answer": "はい、変えられます。最初のセットアップ時に「フォルダ名」で好きな名前を付けられますし、あとから変えたくなった場合も「衣装一覧」タブで Base の「名前変更」をすれば、「作業するアバター」の表示名もあわせて切り替わります。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "名前変更",
+        "リネーム",
+        "表示名",
+        "フォルダ名",
+        "作業するアバター"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-06",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "GestureManager は、衣装シーンを作るたびに毎回入れ直す必要がありますか？",
+      "answer": "Base シーンに GestureManager を置いて保存した状態で「新しい衣装の追加」を押せば、開いている Base シーンごとコピーして新しい衣装シーンを作るため、新しい衣装側にもそのまま引き継がれます。すでに作成済みの衣装シーンには自動では入らないため、あとから追加した場合は必要な衣装シーンへ個別に置いてください。",
+      "warning": "v1.0.5 以前では Hierarchy の一番上にある Prefab が衣装用に差し替わる仕様のため、GestureManager は必ずアバターより下に置いてください（v2 では Base アバター本体を厳密に特定するため並び順に依存しません）。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "GestureManager",
+        "ジェスチャーマネージャー",
+        "シーン",
+        "引き継ぎ",
+        "Hierarchy"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-07",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "FaceEmo と併用できますか？衣装ごとに表情を変えたいときの注意点はありますか？",
+      "answer": "併用できます。かえポン！側に FaceEmo を妨げる処理はありません。全衣装で共通の表情を使う場合は、Base（親）だけで FaceEmo を使って Base に反映しておくのがおすすめです。そのまま子ども（衣装）にも引き継がれます。注意点として、Base に適用したあとで子ども（衣装）側から FaceEmo を開き直すと、FaceEmo 側の仕様で子ども側の表情設定が初期化される場合があります。また、作成済みの FaceEmo Prefab を Base に適用したときは、FaceEmo 側の RestoreMenu から設定を復元してください。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "FaceEmo",
+        "表情",
+        "併用",
+        "RestoreMenu",
+        "初期化"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-08",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "Avatar Blink Fix（ABF）を入れた状態で「改変済みデータの移行」をしたら、「ABF：顔メッシュの確認」が出て顔が消えてしまいました。",
+      "answer": "Avatar Blink Fix のプレビューが動いたまま Prefab の操作や保存（Apply）を行うと、ABF 側の仕様で顔のメッシュが空になってしまうことがあります。移行や Base の保存を行う前に、ABF 側で「プレビューを終了」しておくと防げます。もしすでに顔が消えてしまった場合は、ABF 公式 FAQ の「PrefabにApplyしたら顔が消えた／『顔のメッシュが消えました』と出た」の手順に沿って戻してください。なお、移行時だけ一時的に ABF を外してから取り込んで解決したという報告もあります。",
+      "warning": null,
+      "referenceLabel": "ABF 公式 FAQ（別タブで開く）",
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "ABF",
+        "Avatar Blink Fix",
+        "顔が消えた",
+        "顔メッシュ",
+        "プレビュー",
+        "Apply"
+      ],
+      "referenceUrl": "https://lemoneru.github.io/abf-docs/faq.html"
+    },
+    {
+      "id": "FAQ-09",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "複数衣装の一括アップロードに対応していますか？（Continuous Avatar Uploader などと併用できますか？）",
+      "answer": "かえポン！本体には、複数衣装の一括自動アップロード機能はありません。VRChat 公式 SDK の確認・同意手順をそのまま安全に踏めるよう、アップロード自体は 1 体ずつ公式 SDK 画面から行う設計にしています。なお、外部ツールとの併用については、かえポン！は衣装ごとに専用のシーン（01_Scene）と Prefab Variant（02_Variant）を分けて管理する構成です。Continuous Avatar Uploader（CAU）のようにシーン単位で登録できるツールでは、各衣装シーンにあるアバターを個別に登録する使い方が構成に合います（Prefab だけを直接登録すると、衣装シーン側だけで加えた変更は反映されないためご注意ください）。開いている 1 シーンだけを対象にするタイプの一括ツールでは、衣装シーンごとの操作になります。",
+      "warning": "外部の一括アップロードツールとの実機併用は現時点で未検証です。大切なアバターではテスト用スロットでお試しください。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "一括アップロード",
+        "CAU",
+        "Continuous Avatar Uploader",
+        "SDK",
+        "VRChat",
+        "アップロード"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-10",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "1 つのプロジェクトで同じ Animator と BoneProxy を使って、全アバター・全衣装を切り替えるような構成に対応していますか？",
+      "answer": "そのような高度な独自構成への専用対応は予定していません。かえポン！は「初心者でも迷わずかんたんに改変できること」をコンセプトにしており、アバターごとの Base と、そこから派生する衣装シーン単位での管理に特化しています。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "Animator",
+        "BoneProxy",
+        "統合",
+        "独自構成",
+        "対応範囲"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-11",
+      "category": "はじめかた・基本",
+      "targetVersion": "v1.0.5 / v2共通",
+      "question": "英語など、日本語以外の言語に対応していますか？",
+      "answer": "はい、対応しています。現行の v1.0.5（および v2）では日本語・English（英語）・简体中文（中国語）・한국어（韓国語）の 4 言語に対応しており、ウィンドウ右上の「Language」からいつでも切り替えられます。基本の操作手順は日本語の紹介動画と同じです（同梱の導入マニュアルは現在日本語のみです）。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "英語",
+        "English",
+        "中国語",
+        "简体中文",
+        "韓国語",
+        "한국어",
+        "多言語",
+        "Language"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-12",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5以前（v2で自動防止済み）",
+      "question": "衣装を追加しても Scene が作られず、Base シーンにアバターが複製されてしまいます",
+      "answer": "衣装名やフォルダ名の先頭・末尾に「.」（ピリオド）や空白、または Windows で使えない記号（\\ / : * ? \" < > |）が入っていると、Windows と Unity の仕様でフォルダや Scene の作成が途中で止まってしまうことがあります。末尾の「.」などを外した名前にしてお試しください。",
+      "warning": "v1.0.5 以前では入力チェックが緩く途中で止まる場合があります（次世代版 v2 では不正な名前を事前に自動チェックし、作成失敗時の後片付けも自動化しています）。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "ピリオド",
+        "ドット",
+        ".",
+        "記号",
+        "複製",
+        "Sceneが作られない",
+        "名前"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-13",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.5 / v2",
+      "question": "セットアップ時に Avatar Optimizer（AAO）を自動で追加できますか？AAO を入れていなくても動きますか？",
+      "answer": "はい、v1.0.5 からセットアップ時（新規・改変済みデータの移行の両方）に、アバターの Base へ「AAO Trace and Optimize」および体メッシュを確実に特定できた場合の「AAO Remove Mesh By BlendShape」を自動で追加できるようになりました。AAO がプロジェクトに入っていない環境でもエラーにならず通常どおり動作します。自動追加の ON / OFF は、セットアップ画面の「▶ 設定（マテリアル・最適化連携）」や設定タブからいつでも切り替えられます。",
+      "warning": "体のメッシュが複数候補ある場合や判別できない構成では誤動作を防ぐため Remove Mesh By BlendShape の自動追加を見送ります。その場合は手動で追加してください。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "AAO",
+        "Avatar Optimizer",
+        "Trace and Optimize",
+        "Remove Mesh By BlendShape",
+        "軽量化",
+        "自動追加",
+        "最適化"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-14",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5以前（v2でロールバック防止済み）",
+      "question": "衣装を追加してもシーンにアバターが表示されず、サムネイルが「No Img」になります",
+      "answer": "衣装用の Prefab Variant の保存処理が Unity 側で失敗し、作成が途中で止まっています。Unity 画面左下の「Console」タブを開き、赤いエラー（Missing Script や外部ツールが生成した Animator Controller 等の「Broken text PPtr」など、壊れた参照のエラー）が出ていないか確認してください。該当する壊れたコンポーネントやデータを修正・作り直してから再度「新しい衣装の追加」を行うと正常に作成できます。",
+      "warning": "v1.0.5 以前では保存失敗時に空のシーンと「No Img」の項目が残ることがあるため、原因解消後に不要な空衣装を削除してから作り直してください（v2 では失敗時に空シーンを残さず自動で巻き戻します）。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "No Img",
+        "空シーン",
+        "アバターが表示されない",
+        "真っ暗",
+        "Broken text PPtr",
+        "Missing Script",
+        "Console"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-15",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.5以前（v2で防止済み）",
+      "question": "衣装を追加したとき、新しい衣装シーンの Hierarchy にも Base が残ってしまいます",
+      "answer": "プロジェクトのデータが破損したわけではないのでご安心ください。Base シーンの Hierarchy で Base アバターより上に別の Prefab（GestureManager やライト等の青い箱）が置いてある場合や、Base が Prefab 解除（Unpack されて白い箱になっている状態）になっている場合に、差し替え対象がずれて Base が残ることがあります。Base シーンを開いて Base アバター（青い箱）を Hierarchy の一番上へ移動して保存すると、次からは残らなくなります。すでに増えた衣装シーン内に残っている Base は、その衣装シーンから削除して問題ありません。",
+      "warning": "v1.0.5 以前の仕様による現象です（次世代版 v2 では Base 本体の ID を厳密に照合するため、Hierarchy の並び順に関係なく起きません）。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-13",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "Baseが残る",
+        "2体",
+        "二重",
+        "Hierarchy",
+        "GestureManager",
+        "Unpack",
+        "白い箱",
+        "青い箱"
+      ],
+      "referenceUrl": null
+    }
+  ]
+}

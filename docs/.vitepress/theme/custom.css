@@ -1,0 +1,434 @@
+:root {
+  color-scheme: light;
+  --hc-canvas: #fff;
+  --hc-chrome: #f6f8fa;
+  --hc-panel: #f6f8fa;
+  --hc-control: #f6f8fa;
+  --hc-border: #d0d7de;
+  --hc-text: #1f2328;
+  --hc-muted: #59636e;
+  --hc-green: #1f883d;
+  --hc-green-hover: #1a7f37;
+  --hc-link: #0969da;
+  --hc-link-hover: #0550ae;
+  --hc-attention: #9a6700;
+  --hc-attention-bg: #fff8c5;
+  --hc-tab: #fd8c73;
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --vp-c-bg: var(--hc-canvas);
+  --vp-c-bg-alt: var(--hc-chrome);
+  --vp-c-bg-elv: var(--hc-panel);
+  --vp-c-bg-soft: var(--hc-panel);
+  --vp-c-border: var(--hc-border);
+  --vp-c-divider: var(--hc-border);
+  --vp-c-gutter: var(--hc-border);
+  --vp-c-text-1: var(--hc-text);
+  --vp-c-text-2: var(--hc-muted);
+  --vp-c-text-3: var(--hc-muted);
+  --vp-c-brand-1: var(--hc-link);
+  --vp-c-brand-2: var(--hc-link-hover);
+  --vp-c-brand-3: var(--hc-link);
+  --vp-c-brand-soft: color-mix(in srgb, var(--hc-link) 12%, transparent);
+  --vp-c-warning-1: var(--hc-attention);
+  --vp-c-warning-2: var(--hc-attention);
+  --vp-c-warning-3: var(--hc-attention);
+  --vp-c-warning-soft: var(--hc-attention-bg);
+  --vp-custom-block-warning-border: var(--hc-attention);
+  --vp-nav-bg-color: var(--hc-chrome);
+  --vp-sidebar-bg-color: var(--hc-chrome);
+  --vp-home-hero-name-color: var(--hc-text);
+  --vp-home-hero-name-background: none;
+  --vp-button-brand-border: var(--hc-border);
+  --vp-button-brand-bg: var(--hc-green);
+  --vp-button-brand-text: white;
+  --vp-button-brand-hover-border: var(--hc-green-hover);
+  --vp-button-brand-hover-bg: var(--hc-green);
+  --vp-button-brand-hover-text: white;
+  --vp-button-brand-active-border: var(--hc-green-hover);
+  --vp-button-brand-active-bg: var(--hc-green);
+  --vp-button-brand-active-text: white;
+  --vp-button-alt-border: var(--hc-border);
+  --vp-button-alt-bg: var(--hc-control);
+  --vp-button-alt-text: var(--hc-text);
+  --vp-button-alt-hover-bg: var(--hc-panel);
+  --vp-button-alt-hover-text: var(--hc-link);
+  --vp-button-alt-active-bg: var(--hc-panel);
+  --vp-button-alt-active-text: var(--hc-link);
+  --vp-shadow-1: none;
+  --vp-shadow-2: none;
+  --vp-shadow-3: none;
+  --vp-shadow-4: none;
+  --vp-shadow-5: none;
+  --vp-backdrop-bg-color: rgb(1 4 9 / 55%);
+}
+
+.dark {
+  color-scheme: dark;
+  --hc-canvas: #0d1117;
+  --hc-chrome: #010409;
+  --hc-panel: #161b22;
+  --hc-control: #21262d;
+  --hc-border: #30363d;
+  --hc-text: #e6edf3;
+  --hc-muted: #9198a1;
+  --hc-green: #238636;
+  --hc-green-hover: #2ea043;
+  --hc-link: #4493f8;
+  --hc-link-hover: #58a6ff;
+  --hc-attention: #d29922;
+  --hc-attention-bg: #2f250e;
+  --hc-tab: #f78166;
+  --vp-home-hero-name-color: #f0f6fc;
+}
+
+.VPNav,
+.VPNavBar .divider-line,
+.VPNavScreen {
+  background: var(--hc-chrome);
+}
+
+.VPSidebar {
+  border-right: 1px solid var(--hc-border);
+}
+
+.VPNavBar .VPNavBarTitle .title,
+.VPNavBarMenu .VPNavBarMenuLink,
+.VPNavBar button:not(.VPSwitch),
+.VPNavScreen button:not(.VPSwitch),
+.VPLocalNav button,
+.VPSidebar a,
+.VPLocalSearchBox button {
+  min-height: 44px;
+}
+
+.VPNavBarSearch .DocSearch-Button {
+  border: 1px solid var(--hc-border);
+  background: var(--hc-control);
+}
+
+.VPSwitch {
+  box-shadow: none;
+}
+
+.VPSwitch::after {
+  position: absolute;
+  inset: -12px -3px;
+  content: "";
+}
+
+.VPLocalSearchBox .search-bar button {
+  min-width: 44px;
+}
+
+.VPHome .VPHero .VPButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.VPHome .VPHero {
+  padding-bottom: 48px;
+}
+
+.VPHome .VPHero .name {
+  overflow-wrap: anywhere;
+}
+
+.VPHome .VPHero .tagline {
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 40ch;
+}
+
+.VPHome .product-section {
+  margin: 0 auto 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hc-border);
+}
+
+.product-section h2 {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-panel);
+}
+
+.product-card h3 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+
+.product-card p {
+  margin: 0 0 8px;
+  color: var(--hc-muted);
+}
+
+.product-card .product-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.product-versions span,
+.faq-count {
+  border: 1px solid var(--hc-border);
+  border-radius: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.product-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--hc-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.upcoming-product {
+  background: var(--hc-canvas);
+}
+
+.faq-controls {
+  margin: 24px 0 12px;
+}
+
+.faq-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 6px 12px;
+}
+
+.faq-filters label {
+  color: var(--hc-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.faq-filters label:first-child {
+  grid-row: span 2;
+  display: grid;
+  gap: 6px;
+}
+
+.faq select,
+.faq-input,
+.faq-actions button,
+.faq-copy button {
+  min-height: 44px;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-control);
+  color: var(--hc-text);
+}
+
+.faq select,
+.faq-actions button,
+.faq-copy button {
+  padding: 0 10px;
+}
+
+.faq select {
+  width: 100%;
+  appearance: auto;
+  font-weight: 400;
+}
+
+.faq-input {
+  display: flex;
+  background: var(--hc-canvas);
+}
+
+.faq-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 6px 0 0 6px;
+}
+
+.faq-input input::placeholder {
+  color: var(--hc-muted);
+}
+
+.faq-input button {
+  min-width: 44px;
+  min-height: 44px;
+  border-left: 1px solid var(--hc-border);
+  border-radius: 0 6px 6px 0;
+  background: var(--hc-control);
+  font-size: 22px;
+}
+
+.faq button:disabled {
+  color: var(--hc-muted);
+  cursor: default;
+}
+
+.faq-categories {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--hc-border);
+}
+
+.faq-categories button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: var(--hc-muted);
+}
+
+.faq-categories button:hover {
+  background: var(--hc-panel);
+}
+
+.faq-categories button[aria-pressed="true"] {
+  border-bottom-color: var(--hc-tab);
+  color: var(--hc-text);
+  font-weight: 600;
+}
+
+.faq-count {
+  background: var(--hc-panel);
+  color: var(--hc-muted);
+}
+
+.faq-toolbar,
+.faq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-toolbar {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--hc-muted);
+}
+
+.faq-results {
+  display: grid;
+  gap: 8px;
+}
+
+.faq details {
+  scroll-margin-top: calc(var(--vp-nav-height) + 56px);
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-panel);
+}
+
+.faq details:target {
+  border-color: var(--hc-link);
+}
+
+.faq summary {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.faq summary::marker {
+  color: var(--hc-muted);
+}
+
+.faq-question {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.faq-question small {
+  display: block;
+  margin-left: 16px;
+  color: var(--hc-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.faq-answer {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--hc-border);
+  background: var(--hc-canvas);
+  border-radius: 0 0 6px 6px;
+  overflow-wrap: anywhere;
+}
+
+.faq-answer p {
+  white-space: pre-wrap;
+}
+
+.faq-warning {
+  padding: 10px 12px;
+  border: 1px solid var(--hc-attention);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: var(--hc-attention-bg);
+}
+
+.faq-warning strong {
+  color: var(--hc-attention);
+}
+
+.faq-warning p {
+  margin: 4px 0 0;
+}
+
+.faq-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.faq-copy span {
+  color: var(--hc-muted);
+}
+
+:where(.faq, .VPHome, .VPNav) :focus-visible {
+  outline: 2px solid var(--hc-link);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .faq-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-filters label:first-child {
+    grid-row: auto;
+    margin-bottom: 6px;
+  }
+}
