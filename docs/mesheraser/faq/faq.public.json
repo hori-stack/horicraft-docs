@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "product": "HoriCraft MeshEraser",
+    "currentVersion": "v1.2.0",
+    "v2Status": "Public Test にて2Dテクスチャ塗り拡張を開発中",
+    "boothUrl": "https://horicraft.booth.pm/items/8693979",
+    "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/mesheraser/faq/",
+    "guideUrl": "https://horicraft.github.io/vpm/mesheraser/",
+    "updatedAt": "2026-12-14"
+  },
+  "items": [
+    {
+      "id": "FAQ-01",
+      "category": "購入前・基本",
+      "targetVersion": "無料版・製品版 v1.2.0",
+      "question": "無料お試し版でどこまで試せますか？製品版にすると塗ったデータは消えますか？",
+      "answer": "無料お試し版と製品版は同じパッケージ本体です。無料お試し版でも「① 選ぶ」「② 塗る」（なめらかカット・ポリゴン単位・復元・Undo・消した色表示）と、塗った範囲の保存まで試せます。解除キーで製品版を有効化すると、保存していた塗り範囲や設定はそのまま引き継がれ、「③ 仕上げ」の確定・Play／アップロードへの反映・メニュー ON/OFF や服・シェイプキー連動が使えるようになります。",
+      "warning": "無料お試し版で塗った結果は、Unity の Play モードや VRChat へのアップロードには反映されません。また、③仕上げ画面自体は開けますが、［完了］の確定やトグル生成は製品版機能です。",
+      "referenceLabel": "BOOTH 商品ページ（無料お試し版あり）",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "無料お試し版",
+        "体験版",
+        "トライアル",
+        "違い",
+        "引き継ぎ",
+        "アップロード",
+        "製品版",
+        "解除キー"
+      ],
+      "referenceUrl": "https://horicraft.booth.pm/items/8693979"
+    },
+    {
+      "id": "FAQ-02",
+      "category": "購入前・基本",
+      "targetVersion": "v1.2.0",
+      "question": "元のアバター（FBX や Prefab）を壊してしまわないか不安です。",
+      "answer": "MeshEraser は非破壊ツールのため、元のメッシュや FBX ファイル自体を直接書き換えることはありません。塗った範囲のデータだけが保存され、Play モードや VRChat へのアップロード時に複製されたアバターへ適用されます。やり直したいときは「作成済み」タブから該当の消し範囲を削除すれば、いつでも元の状態に戻せます。",
+      "warning": "非破壊設計ですが、作業前やアップデート前には念のため Unity プロジェクト全体のバックアップをおすすめします。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "非破壊",
+        "FBX",
+        "Prefab",
+        "壊れる",
+        "破損",
+        "バックアップ",
+        "元に戻す",
+        "削除"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-03",
+      "category": "購入前・基本",
+      "targetVersion": "v1.2.0",
+      "question": "ポリゴン数は減りますか？Quest（Android）向けにも使えますか？",
+      "answer": "PC・Quest（Android）のどちらでも使えます。ポリゴン数を減らして軽量化したい場合は、切り方に「ポリゴン単位」、仕上げに「完全に削除」を選ぶと、塗られた三角形ごと除去され未使用頂点も圧縮されます。一方、「なめらかカット」は切り口に沿って三角形を分割するため、完全に削除を選んでも総ポリゴン数が増える場合があります。",
+      "warning": "「メニューで ON/OFF」を選んだ場合は、消える部分が別パーツとして分離されて残るため軽量化にはなりません。また切り替え用パーツが 1 つ増えるため、Quest 向けのパフォーマンスランク制限が厳しい場合はご注意ください。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "ポリゴン数",
+        "軽量化",
+        "三角形",
+        "Quest",
+        "Android",
+        "パフォーマンスランク",
+        "SkinnedMesh"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-04",
+      "category": "導入・認証・移行",
+      "targetVersion": "v1.2.0",
+      "question": "必要な前提ツールは何ですか？購入したのに「お試し版」と表示されるのはなぜですか？",
+      "answer": "動作には Unity 2022.3 LTS、VRCSDK3 Avatars、NDMF（1.4.0 以上 2.0.0 未満）が必要です。Modular Avatar（MA）は任意で、MA がなくても選択・塗り・完全削除は使えますが、メニュー ON/OFF や服・シェイプキー連動を使う場合は MA が必要です（Avatar Optimizer は必須ではありません）。また、VPM で入るパッケージ本体は無料版・製品版で共通のため、購入後でも初回は解除キーで有効化するまで「お試し版」と表示されます。",
+      "warning": "VCC／ALCOM の VPM 版と、旧 UnityPackage 版を同じプロジェクトに二重導入しないでください。",
+      "referenceLabel": "導入案内・リポジトリ追加ページ",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "動作環境",
+        "NDMF",
+        "Modular Avatar",
+        "MA",
+        "AAO",
+        "お試し版",
+        "体験版になる",
+        "前提ツール",
+        "二重導入"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/"
+    },
+    {
+      "id": "FAQ-05",
+      "category": "導入・認証・移行",
+      "targetVersion": "製品版 v1.2.0",
+      "question": "解除キーの有効化手順と、別プロジェクトや複数 PC での扱いを教えてください。",
+      "answer": "BOOTH の購入者用 ZIP を展開して START_HERE.html を開き、記載された解除キーをコピーして、Unity の MeshEraser ウィンドウから［製品版を有効化する ▶］→［解除キーを貼り付け］へ貼り付けます（認証に外部通信は行いません）。1 台の PC で 1 回有効化すると、同じ PC 内の別プロジェクトでは再入力不要です。購入者ご本人が使用する複数台の PC でも利用できます。",
+      "warning": "購入者用 HTML と解除キーは他の方へ共有・公開しないでください。製品版機能を使用する人ごとに利用権の購入が必要です。",
+      "referenceLabel": "導入・有効化ガイド",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "解除キー",
+        "有効化",
+        "アクティベーション",
+        "ライセンス",
+        "複数PC",
+        "別プロジェクト",
+        "2台目",
+        "サブPC"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/"
+    },
+    {
+      "id": "FAQ-06",
+      "category": "導入・認証・移行",
+      "targetVersion": "v1.1.0 / v1.1.1 → v1.2.0",
+      "question": "v1.1.0 や v1.1.1 から v1.2.0 へ更新したら、解除キーの再認証は必要ですか？",
+      "answer": "お使いのバージョンによって異なります。v1.1.1 で製品版を有効化済みの方は、v1.2.0 へ更新しても通常は再認証不要で、VCC／ALCOM から更新するだけでそのまま使えます。一方、v1.1.0（旧キー）で有効化していた方は v1.1.1 でキーが更新されているため、各プロジェクトを最新版へ更新したうえで、BOOTH の購入履歴から最新の購入者用 ZIP を取得し、新しい解除キーで 1 回だけ再有効化してください（買い直し不要・塗りデータは維持されます）。",
+      "warning": "同じ PC に v1.1.0 のプロジェクトと v1.1.1 以降のプロジェクトが混在すると認証状態が食い違うため、お使いのプロジェクトをすべて v1.2.0 へ更新してください。",
+      "referenceLabel": "更新・再認証の案内",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "update"
+      ],
+      "keywords": [
+        "再認証",
+        "v1.1.1",
+        "v1.1.0",
+        "アップデート",
+        "更新",
+        "保存されている解除情報",
+        "使えない"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/"
+    },
+    {
+      "id": "FAQ-07",
+      "category": "導入・認証・移行",
+      "targetVersion": "旧 UnityPackage 版 → VPM v1.2.0",
+      "question": "旧 UnityPackage 版（v1.0.x）から VPM 版へ移行しても、これまでの塗りデータは消えませんか？",
+      "answer": "Unity で作業を保存して終了し、プロジェクト全体をバックアップしたうえで、コピーしたプロジェクトで VCC／ALCOM から VPM 版（v1.2.0）を追加してください。VPM 側の移行定義（legacyFiles）により、既知の旧 MeshEraser 本体ファイルだけが置き換わり、塗りデータ・設定・生成物・保存済みシーンは削除対象に含めません。別の EXE やコマンド操作は不要です。",
+      "warning": "Assets 内の MeshEraser フォルダや HoriCraft フォルダを手動で丸ごと削除しないでください。移行時の「レガシーとして削除されます」一覧にご自身のシーン・生成物・他製品が含まれていた場合は、適用を中止してください。すべての過去版や改変済みプロジェクトでの自動移行成功は保証されないため、移行後にシーン参照をご確認ください。",
+      "referenceLabel": "UnityPackage 版からの移行手順",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "update"
+      ],
+      "keywords": [
+        "UnityPackage",
+        "移行",
+        "レガシーとして削除",
+        "乗り換え",
+        "Assets版",
+        "旧版",
+        "データ消える",
+        "GUID"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/#migration"
+    },
+    {
+      "id": "FAQ-08",
+      "category": "導入・認証・移行",
+      "targetVersion": "旧購入者救済・v1.2.0",
+      "question": "以前購入しましたが BOOTH から最新 ZIP をダウンロードできません。買い直しが必要ですか？",
+      "answer": "買い直す必要はありません。公開案内ページから VCC／ALCOM 経由で最新本体を導入し、Unity の MeshEraser ウィンドウで［旧製品版ファイルで認証］から購入当時の対応製品版ファイルを選択すれば製品版を有効化できます（旧ファイルをプロジェクトへ Import する必要はありません）。対応ファイルは v1.0.7・v1.0.8 の UnityPackage や v1.0.0・v1.0.3 の製品版 ZIP など一部に限られ、再圧縮していない原本ファイルが必要です。",
+      "warning": "無料お試し版、Trial 版、テスター配布の Beta v1.0.3 / v1.0.5 / v1.0.6 は認証の対象外です。なお旧ファイルによる「認証」と、プロジェクト内旧版の「移行」は別の操作です。購入時のファイルが見つからない場合や認証できない場合は、BOOTH のショップメッセージからご相談ください。",
+      "referenceLabel": "購入時のファイルを使った認証手順",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "update"
+      ],
+      "keywords": [
+        "ダウンロードできない",
+        "初期購入",
+        "買い直し",
+        "旧製品版ファイル",
+        "ギフト",
+        "8月27日",
+        "β版"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/#guide-previous-ja"
+    },
+    {
+      "id": "FAQ-09",
+      "category": "塗る・なめらかカット",
+      "targetVersion": "v1.2.0",
+      "question": "「なめらかカット」と「ポリゴン単位」の違いと、切り替え方を教えてください。",
+      "answer": "「ポリゴン単位」は 3 頂点すべてが塗られた三角形を丸ごと除外する方式で、軽量化に向いています。v1.2.0 で追加された「なめらかカット」は、ブラシ・四角形・円形の縁に沿って三角形を分割して綺麗に切る方式です。同じ消し範囲の塗り途中は混在防止のため切り方が固定されますが、反対側のボタンを押して［リセットして切替］を選べば切り替えられます（Ctrl+Z で元の塗りへ戻せます）。完了後の別範囲であれば、同じメッシュ上で両方を併用でき、重なった部分は「完全に削除」が優先されます。",
+      "warning": "なめらかカットでは新しい頂点の UV・頂点色・シェイプキー差分を補間しボーンウェイトも正規化しますが、元のメッシュと変形結果が完全に一致することは保証されません。また PhysBone の設定や揺れ範囲を自動調整する機能はありません。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "なめらかカット",
+        "ポリゴン単位",
+        "違い",
+        "切り方",
+        "切り替え",
+        "変更できない",
+        "まっすぐ切る",
+        "PhysBone"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-10",
+      "category": "塗る・なめらかカット",
+      "targetVersion": "v1.2.0",
+      "question": "ブラシの円より広く消えたり、消した境目がギザギザになったりします。",
+      "answer": "「ポリゴン単位」では 3 頂点がすべて選ばれた三角形を丸ごと消す仕組みのため、ポリゴンが大きい部位ではブラシより広く消えたり、辺に沿ったギザギザが出たりします。切り口を綺麗に整えたい場所には「なめらかカット」を使うのがおすすめです。ポリゴン単位のまま整えたい場合は、「境界をならす」ボタンや、小さめのブラシ＋復元ブラシで微調整してください。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "ギザギザ",
+        "広く消える",
+        "はみ出る",
+        "ガタガタ",
+        "境界をならす",
+        "消しすぎ",
+        "でこぼこ"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-11",
+      "category": "塗る・なめらかカット",
+      "targetVersion": "v1.2.0",
+      "question": "指や手首で裏側まで消えてしまいます。タイツや一部貫通だけを綺麗に消すコツはありますか？",
+      "answer": "裏側まで抜けて消えるときは、表面・露出モードの「消す深さ＋」を 0cm 近くまで下げてください（Shift＋ホイールでも調整できます）。タイツやブーツの中など広い範囲をまっすぐ切りたいときは「四角形」ツール＋「なめらかカット」、服から少しだけ突き出た部分をピンポイントで消したいときは「露出だけ」モードが快適です。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "裏側まで消える",
+        "指",
+        "手首",
+        "消す深さ",
+        "貫通",
+        "タイツ",
+        "ストッキング",
+        "露出だけ",
+        "四角形"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-12",
+      "category": "塗る・なめらかカット",
+      "targetVersion": "v1.2.0",
+      "question": "どこまで消したか確認したり、消しすぎた部分だけ元に戻したりできますか？",
+      "answer": "はい。②塗るの「消した色」をオンにする（または Scene ビュー上で C キーを押す）と、消した部分が半透明の色で表示されるため境界を確認しやすくなります。消しすぎた部分は「復元」ブラシでなぞって戻せるほか、Ctrl+Z / Ctrl+Y の取り消し・やり直しにも対応しています。対象メッシュのハイライト表示は H キーで素早く切り替えられます。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "消した色",
+        "復元",
+        "Undo",
+        "Ctrl+Z",
+        "ショートカット",
+        "Cキー",
+        "Hキー",
+        "戻す",
+        "色分け"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-13",
+      "category": "ON/OFF・連動",
+      "targetVersion": "製品版 v1.2.0（MA必須）",
+      "question": "服の着脱や体型シェイプキーを、メニューの ON/OFF と一緒に動かせますか？",
+      "answer": "はい。Modular Avatar を入れた環境で「③ 仕上げ」または「メニュー」タブから、連動させる服オブジェクトや別メッシュのシェイプキーを登録できます。これにより「服を脱ぐ＋隠していた素体を戻す＋体型用シェイプキーを切り替える」といった動作を 1 つのメニューにまとめられます。服の表示方向（ON で表示／非表示）は反転でき、シェイプキーは 0 と 100 の切り替えに対応しています。",
+      "warning": "塗った部分はメニュー ON で非表示・OFF で表示になります。シェイプキー連動は対象メッシュ自身や、0／100 以外の任意の中間値には対応していません。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "着せ替え",
+        "服連動",
+        "衣装連動",
+        "シェイプキー",
+        "ブレンドシェイプ",
+        "トグル",
+        "Modular Avatar",
+        "0/100"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-14",
+      "category": "ON/OFF・連動",
+      "targetVersion": "製品版 v1.2.0（MA必須）",
+      "question": "帽子に干渉する複数の髪メッシュを、1 つの ON/OFF ボタンにまとめられますか？",
+      "answer": "はい、まとめられます。それぞれのメッシュでメニュー ON/OFF のトグルを作成したあと、「メニュー」タブで対象を選び「まとめる」を使うと、複数のメッシュを 1 つのメニューボタンで同時に切り替えられるようになります。後から「別ボタンに分ける」で元に戻すこともできます。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "まとめる",
+        "一括トグル",
+        "複数メッシュ",
+        "髪",
+        "アホ毛",
+        "前髪",
+        "統合",
+        "別ボタンに分ける"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-15",
+      "category": "ON/OFF・連動",
+      "targetVersion": "製品版 v1.2.0（MA必須）",
+      "question": "ゲーム開始時に服が消えている／Play モードでトグルを押しても動きません。",
+      "answer": "開始時の表示が意図と逆になっている場合は、③仕上げや「メニュー」タブの状態表で、開始状態にしたい列をクリックして「★」マークを移してください。また、Unity 標準の Play モードだけでは VRChat の FX メニューを操作できないため、メニュー ON/OFF の動作確認には無料の Gesture Manager を導入するか、VRChat 実機でご確認ください。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "初期状態",
+        "開始時",
+        "逆になる",
+        "反応しない",
+        "Playモード",
+        "Gesture Manager",
+        "動作確認",
+        "★"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-16",
+      "category": "トラブル・併用",
+      "targetVersion": "v1.2.0",
+      "question": "消したのに残って見える／MA Scale Adjuster や AAO などのツールと併用できますか？",
+      "answer": "衣装側に別の素体メッシュが内蔵されて重なっている場合は、「対象以外を隠す」をオンにすると該当メッシュが本当に消えているか確認できます。また MeshEraser ウィンドウを開いている間は正確に塗れるよう NDMF プレビューを一時停止するため、編集中だけ MA のスケール変更や AAO 等の見た目が元に戻って見えることがあります（ウィンドウを閉じると通常のプレビューに戻ります）。",
+      "warning": "「メニューで ON/OFF」の部分トグルでは消える側を別パーツ（Renderer 複製）として生成するため、元のメッシュに付いていた AAO「Remove Mesh By Box」などのコンポーネントが分割パーツ側へ引き継がれない場合があります。他ツール併用時はウィンドウを閉じた見た目だけでなく、必ず Play モードやテストビルドで最終結果をご確認ください。なお PS Live Preview 等の外部ツールとの個別互換は保証対象外です（必要に応じて「作成済み」タブの常時プレビューをオフにしてお試しください）。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "残って見える",
+        "二重",
+        "AAO",
+        "Remove Mesh By Box",
+        "Scale Adjuster",
+        "Shape Changer",
+        "NDMFプレビュー",
+        "PS Live Preview",
+        "常時プレビュー"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-17",
+      "category": "トラブル・併用",
+      "targetVersion": "製品版 v1.2.0",
+      "question": "ボディをトグルで再表示したとき、消した境目に線や隙間が出ます。",
+      "answer": "原因は主に 2 つあります。① lilToon などのシェーダーで輪郭線（アウトライン）が有効な場合、分離したパーツの切り口にも輪郭線が描かれて線が見えることがあります。該当マテリアルの輪郭線をオフにするか、輪郭線幅マスクで切り口付近を 0 に調整してください。② 分割されたパーツにシェイプキーが連動せず隙間が出る不具合は v1.2.0 で修正済みのため、最新版へ更新してください。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "境界線",
+        "黒い線",
+        "隙間",
+        "亀裂",
+        "輪郭線",
+        "アウトライン",
+        "lilToon",
+        "シェイプキー",
+        "割れる"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-18",
+      "category": "トラブル・併用",
+      "targetVersion": "v1.2.0",
+      "question": "アバターやメッシュが一覧に出ない／「頂点数が一致しません」と表示されます。",
+      "answer": "アバターやメッシュが一覧に表示されない場合は、アバターのルートオブジェクトに VRC Avatar Descriptor が付いているか、対象オブジェクトや親に EditorOnly タグが付いていないかを確認してください。「頂点数が一致しません」という警告は、塗ったあとに Blender 等でメッシュが再編集されたことを検知した安全停止です。画面の案内に沿って該当の消し範囲を削除し、塗り直してください。",
+      "warning": null,
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "trial",
+        "full"
+      ],
+      "keywords": [
+        "一覧に出ない",
+        "検出されない",
+        "選べない",
+        "頂点数が一致しません",
+        "FBX差し替え",
+        "EditorOnly",
+        "Avatar Descriptor"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-19",
+      "category": "利用規約・今後の予定",
+      "targetVersion": "製品版 v1.2.0",
+      "question": "商用利用や、有償の改変代行（納品）・販売用アバター制作に使えますか？",
+      "answer": "はい。利用規約により、個人・法人を問わず MeshEraser を使って作成した成果物の商用・非商用利用が可能です。成果物を受け取るだけの方（依頼主など）は MeshEraser を購入する必要はありません。なお編集対象となるアバター・衣装などの利用規約にも従ってください。",
+      "warning": "MeshEraser の本体ファイル・購入者用 HTML・解除キーを成果物に同梱したり再配布したりすることは禁止です。また、ショップ配布向けの専用ベイク機能は現行の正式版（v1.2.0）の画面では非公開となっています。",
+      "referenceLabel": "MeshEraser 利用規約全文",
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "full"
+      ],
+      "keywords": [
+        "商用利用",
+        "改変代行",
+        "コミッション",
+        "納品",
+        "販売",
+        "利用規約",
+        "配布",
+        "ベイク"
+      ],
+      "referenceUrl": "https://horicraft.github.io/vpm/mesheraser/terms.html#lang-ja"
+    },
+    {
+      "id": "FAQ-20",
+      "category": "利用規約・今後の予定",
+      "targetVersion": "今後の予定（Public Test 中）",
+      "question": "UV 展開図（テクスチャ）を見ながら塗る機能や、PNG マスク読み込みはありますか？",
+      "answer": "現行の正式版（v1.2.0）は 3D の Scene ビュー上での直接塗りのみ対応しています。現在、「② 塗る」の中から切り替えて使える 2D テクスチャ塗り（ブラシ・UV バケツ・図形・左右対称・PNG マスク画像読み込み）を、今後のアップデート機能として Public Test で開発・検証中です。",
+      "warning": "2D テクスチャ塗り機能はまだ正式版（v1.2.0）には含まれていません。仕様や画面は正式公開までに変更される場合があります。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-14",
+      "appliesTo": [
+        "upcoming"
+      ],
+      "keywords": [
+        "テクスチャ塗り",
+        "2D",
+        "UV展開図",
+        "UVバケツ",
+        "PNG",
+        "マスク画像",
+        "今後のアップデート",
+        "Public Test",
+        "MeshDeleter"
+      ],
+      "referenceUrl": null
+    }
+  ]
+}

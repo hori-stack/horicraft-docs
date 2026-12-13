@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { defineConfig } from 'vitepress'
+import { faqProducts } from '../../scripts/faq-products.mjs'
 
-const faqFile = new URL('../kaepon/faq/faq.public.json', import.meta.url)
+const faqPages = new Map(Object.values(faqProducts).map(spec => [spec.page, spec]))
+const meshGuide = 'https://horicraft.github.io/vpm/mesheraser/'
 
 export default defineConfig({
   base: '/horicraft-docs/',
@@ -12,11 +14,36 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'トップ', link: '/' },
-      { text: 'かえポン！', link: '/kaepon/' },
-      { text: 'FAQ', link: '/kaepon/faq/' },
-      { text: 'BOOTH', link: 'https://horicraft.booth.pm/items/8319416' }
+      {
+        text: 'MeshEraser',
+        activeMatch: '^/mesheraser/',
+        items: [
+          { text: '概要', link: '/mesheraser/' },
+          { text: 'よくある質問', link: '/mesheraser/faq/' },
+          { text: 'VCC / ALCOM 導入案内', link: meshGuide }
+        ]
+      },
+      {
+        text: 'かえポン！',
+        activeMatch: '^/kaepon/',
+        items: [
+          { text: '概要', link: '/kaepon/' },
+          { text: 'よくある質問', link: '/kaepon/faq/' }
+        ]
+      },
+      { text: 'BOOTH', link: 'https://horicraft.booth.pm/' }
     ],
     sidebar: {
+      '/mesheraser/': [
+        {
+          text: 'MeshEraser',
+          items: [
+            { text: '概要', link: '/mesheraser/' },
+            { text: 'よくある質問', link: '/mesheraser/faq/' },
+            { text: 'VCC / ALCOM 導入案内', link: meshGuide }
+          ]
+        }
+      ],
       '/kaepon/': [
         {
           text: 'かえポン！',
@@ -70,16 +97,19 @@ export default defineConfig({
         async _render(source, env, md) {
           const html = md.render(source, env)
           if (env.frontmatter?.search === false) return ''
-          if (env.relativePath.replaceAll('\\', '/') !== 'kaepon/faq/index.md') return html
+          const spec = faqPages.get(env.relativePath.replaceAll('\\', '/'))
+          if (!spec) return html
 
           // The default indexer reads rendered Markdown before Vue SSR.
+          const faqFile = new URL('../../' + spec.output, import.meta.url)
           const { items } = JSON.parse(await readFile(faqFile, 'utf8'))
           const escape = (value: string) => md.utils.escapeHtml(value)
           const sections = items.map(item => {
-            const text = [item.answer, item.warning, ...item.keywords].filter(Boolean).join(' ')
-            return `<h2 id="${item.id}">${escape(item.question)}<a href="#${item.id}"></a></h2><p>${escape(text)}</p>`
+            const id = escape(item.id)
+            const text = [spec.product, item.answer, item.warning, ...item.keywords].filter(Boolean).join(' ')
+            return `<h2 id="${id}">${escape(item.question)}<a href="#${id}"></a></h2><p>${escape(text)}</p>`
           })
-          return html + sections.join('\n')
+          return html + '\n' + sections.join('\n')
         }
       }
     }
