@@ -19,7 +19,7 @@ hero:
   <div class="product-grid">
     <article class="product-card">
       <h3>かえポン！</h3>
-      <p class="product-versions"><span>BOOTH v1.0.5</span><span>v2 開発中</span></p>
+      <p class="product-versions"><span>BOOTH v1.0.6</span><span>v2 開発中</span></p>
       <p>VRChat アバターの衣装ごとに、Unity のシーンやマテリアルをまとめて作成・管理できます。</p>
       <a href="./kaepon/">製品概要を見る <span aria-hidden="true">→</span></a>
     </article>

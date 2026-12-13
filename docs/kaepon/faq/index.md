@@ -11,6 +11,8 @@ import KaePonFaq from '../../.vitepress/theme/components/KaePonFaq.vue'
 
 お使いの版やカテゴリを選ぶか、機能名やエラーの文言で質問を探せます。
 
+BOOTH v1.0.6 では、衣装名の事前チェックを追加し、保存失敗時の空シーンへの切り替えと、衣装シーンに Base が残る不具合を修正しました。
+
 <KaePonFaq />
 
 ## お問い合わせ
