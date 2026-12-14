@@ -5,7 +5,7 @@
     "v2Status": "v2.0.0-beta.1（開発中・ALCOM/VPM対応予定）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
-    "updatedAt": "2026-12-13"
+    "updatedAt": "2026-12-14"
   },
   "items": [
     {
@@ -364,18 +364,20 @@
     {
       "id": "FAQ-16",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v2共通",
+      "targetVersion": "v1.0.6（v2で全選択一括Apply対応済み）",
       "question": "体型変更ツール（ScaleEditor 等）やプレビュー系ツールを使ったあと「選択した変更を保存」を押すと、体や服の表示が消えてしまいました",
-      "answer": "編集プレビュー用の仮オブジェクトや、まだファイル（アセット）として保存されていないメモリ上のメッシュがアバターに残ったまま Prefab へ反映（Apply）すると、Unity の仕様によりメッシュ参照が空になって見た目だけ消えることがあります。Avatar Blink Fix や ScaleEditor のように編集プレビューや仮オブジェクトを作る外部ツールを使う場合は、必ず外部ツール側で「確定（適用）」や「プレビュー終了」を済ませ、作業用の仮オブジェクトが消えた状態にしてから、かえポン！の「選択した変更を保存」を実行してください。",
-      "warning": "次世代版（v2）では、未アセット化のメモリ上メッシュや一時オブジェクトが保存対象に含まれている場合に Apply 前に自動検知してブロックする安全ガードを搭載しています。",
+      "answer": "ScaleEditor 等のように多数のオブジェクト・コンポーネント・ボーン設定が相互参照する変更を、現行版（v1.0.6 以前）のかえポン！の個別保存ループで反映すると、途中で参照の整合が崩れて体や服だけ表示が消えることがあります。この場合は、かえポン！の「選択した変更を保存」ではなく、Hierarchy で Base アバターを選んだ状態で Inspector 右上の「Overrides → Apply All」から一括保存すると正常に反映されます。あわせて、Avatar Blink Fix などのプレビュー系ツールは必ずツール側で「確定」または「プレビュー終了」を済ませてから保存してください。",
+      "warning": "次世代版（v2）では、全選択時のダイレクト保存で Unity 標準の一括 Apply（ApplyPrefabInstance）を使用するよう修正済みであり、未保存（メモリ上）のメッシュや一時オブジェクトの事前ブロック機能も備えています。",
       "referenceLabel": null,
-      "updatedAt": "2026-12-13",
+      "updatedAt": "2026-12-14",
       "appliesTo": [
         "v1",
         "v2"
       ],
       "keywords": [
         "ScaleEditor",
+        "Overrides",
+        "Apply All",
         "体が見えない",
         "服が消えた",
         "メッシュが消えた",
