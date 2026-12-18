@@ -5,7 +5,7 @@
     "v2Status": "v2.0.0-beta.1（開発中・ALCOM/VPM対応予定）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
-    "updatedAt": "2026-12-14"
+    "updatedAt": "2026-12-19"
   },
   "items": [
     {
@@ -385,6 +385,33 @@
         "一時オブジェクト",
         "Base保存",
         "Apply"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-17",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.6 / v2共通",
+      "question": "VRChat SDK やツールを更新したら、シーンでアバターが表示されなくなりました（洋服だけ横倒しで残る／Hierarchy が赤字の「Missing Prefab」になる）",
+      "answer": "かえポン！によってアバターや改変データが削除されたわけではありませんので、まずご安心ください。これは Unity 標準の Prefab Variant 機能における「参照切れ（Broken Prefab Asset）」が原因です。元アバターや、あらかじめ組み込んでいた外部ギミック（ライト・影系などの外部 Prefab）が VRChat SDK やパッケージの更新によって無効・欠損になると、親である Base から子の衣装 Variant へ連鎖して素体やボーンが読み込めなくなり、後から追加した洋服だけが残って見えることがあります。原因を特定するには、Project ウィンドウの「Assets > 00_KaePon > （アバター名） > 00_Base > 02_Variant」内にある Base の Prefab を選択し、右側 Inspector に表示される赤いエラー（欠けている Prefab 名）を確認してください。該当する外部ギミックやパッケージのバージョン調整・再導入を行うことで復旧できます。",
+      "warning": "症状が出ている状態の空っぽ・崩れたシーンをそのまま上書き保存（Ctrl+S）しないようご注意ください。また、VRChat SDK 3.10.7 / Modular Avatar 1.20.0 / NDMF 1.15.3 環境では、かえポン！本体（v1.0.6）に異常や削除処理がないことを確認済みです。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-19",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "SDK更新",
+        "VRChat SDK",
+        "アバターが消えた",
+        "表示されない",
+        "洋服だけ",
+        "横倒し",
+        "Missing Prefab",
+        "Broken Prefab Asset",
+        "参照切れ",
+        "00_Base"
       ],
       "referenceUrl": null
     }
