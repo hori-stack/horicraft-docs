@@ -5,7 +5,7 @@
     "v2Status": "v2.0.0-beta.1（開発中・ALCOM/VPM対応予定）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
-    "updatedAt": "2026-12-19"
+    "updatedAt": "2026-12-20"
   },
   "items": [
     {
@@ -492,6 +492,33 @@
         "別素体",
         "Base",
         "使える"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-21",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.6",
+      "question": "「画像変更」で設定したサムネイルが、別の衣装や Base に切り替えると自動で元（バストアップ撮影）に戻ってしまいます",
+      "answer": "初期設定でオンになっている「シーン切り替え時の自動更新」が、手動で変更した画像の上からバストアップ撮影を上書きしているためです。かえポン！の「設定」タブを開き、「サムネイル機能」にある「シーン切り替え時にサムネイルを毎回自動更新する」のチェックを外してから、もう一度「画像変更」で画像を設定してください。オフにすると、すでにサムネイルがある衣装は切り替えても上書きされなくなります（未設定の衣装だけ自動で撮影され、撮り直したいときは「撮影」ボタンから手動更新できます）。",
+      "warning": "上書きされた画像自体は削除されておらず、該当衣装フォルダ内の「03_Thumbnail」フォルダに「（衣装名）_History_001.png」などの名前で履歴として残っています。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-20",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "画像変更",
+        "サムネイル",
+        "サムネ",
+        "戻る",
+        "消える",
+        "上書き",
+        "自動更新",
+        "バストアップ",
+        "設定",
+        "03_Thumbnail",
+        "History"
       ],
       "referenceUrl": null
     }
