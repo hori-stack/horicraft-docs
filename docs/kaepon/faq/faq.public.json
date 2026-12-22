@@ -5,7 +5,7 @@
     "v2Status": "v2.0.0-beta.1（開発中・ALCOM/VPM対応予定）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-22"
   },
   "items": [
     {
@@ -368,11 +368,11 @@
       "id": "FAQ-16",
       "category": "他ツール併用・対応範囲",
       "targetVersion": "v1.0.6（v2で全選択一括Apply対応済み）",
-      "question": "体型変更ツール（ScaleEditor 等）やプレビュー系ツールを使ったあと「選択した変更を保存」を押すと、体や服の表示が消えてしまいました",
-      "answer": "ScaleEditor 等のように多数のオブジェクト・コンポーネント・ボーン設定が相互参照する変更を、現行版（v1.0.6 以前）のかえポン！の個別保存ループで反映すると、途中で参照の整合が崩れて体や服だけ表示が消えることがあります。この場合は、かえポン！の「選択した変更を保存」ではなく、Hierarchy で Base アバターを選んだ状態で Inspector 右上の「Overrides → Apply All」から一括保存すると正常に反映されます（ただし Unity 標準の Apply All は Pipeline Manager の Blueprint ID も含めて反映されるため、Base の Blueprint ID が空であることを確認してから実行してください）。あわせて、Avatar Blink Fix などのプレビュー系ツールは必ずツール側で「確定」または「プレビュー終了」を済ませてから保存してください。",
+      "question": "体型変更ツール（ScaleEditor 等）やプレビュー系ツールを使ったあと「選択した変更を保存」を押すと、体や服が消える・変形する、または反映に何十分もかかって終わりません",
+      "answer": "ScaleEditor 等のように多数のオブジェクト・コンポーネント・ボーン設定が相互参照する変更を、現行版（v1.0.6 以前）のかえポン！の個別保存ループで反映すると、1 件ずつの再保存によって処理に極端に時間がかかったり、途中で参照の整合が崩れて体や服の表示が消えたり変形したりすることがあります。この場合は、かえポン！の「選択した変更を保存」ではなく、Hierarchy で Base アバターを選んだ状態で Inspector 右上の「Overrides → Apply All」から一括保存すると短時間かつ正常に反映されます（ただし Unity 標準の Apply All は Pipeline Manager の Blueprint ID も含めて反映されるため、Base の Blueprint ID が空であることを確認してから実行してください）。あわせて、Avatar Blink Fix などのプレビュー系ツールは必ずツール側で「確定」または「プレビュー終了」を済ませてから保存してください。",
       "warning": "次世代版（v2）では、安全条件を満たす全選択時のダイレクト保存で Unity 標準の一括 Apply（ApplyPrefabInstance）を自動使用し、アップロード済み Blueprint ID の差分・削除項目の混在・一部選択がある場合は安全な個別保存へ自動で切り替わります。また、未保存（メモリ上）のメッシュや一時オブジェクトの事前ブロック機能も備えています。",
       "referenceLabel": null,
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-22",
       "appliesTo": [
         "v1",
         "v2"
@@ -387,7 +387,14 @@
         "プレビュー",
         "一時オブジェクト",
         "Base保存",
-        "Apply"
+        "Apply",
+        "終わらない",
+        "遅い",
+        "時間がかかる",
+        "固まる",
+        "フリーズ",
+        "変形",
+        "腕が伸びる"
       ],
       "referenceUrl": null
     },
@@ -519,6 +526,36 @@
         "設定",
         "03_Thumbnail",
         "History"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-22",
+      "category": "他ツール併用・対応範囲",
+      "targetVersion": "v1.0.6 / v2共通",
+      "question": "外部ツールや外部ギミック（体型調整・衣装変換・乗り物ギミック等）と併用できますか？トラブル時のサポート範囲はどこまでですか？",
+      "answer": "かえポン！は Unity 標準の Prefab Variant 機能を使って管理しているため、アバターを複製したり Prefab 解除（白い箱）にしたりしない一般的な非破壊ツール・ギミックであれば基本的に併用できます。ただし、外部ツール・外部ギミックとの併用で発生した不具合やデータ復旧については、他ツール側の内部仕様を当方で把握・検証しきれないため動作保証および個別復旧サポートの対象外となります。かえポン！本体に原因がある不具合については確認のうえ修正対応いたします。また、HoriCraft 製ツール同士（MeshEraser・Katachia 等）の併用については検証・サポート対象です。",
+      "warning": "実行時にアバターを複製したり Prefab 解除（白い箱）にしてしまうツールは Prefab Variant のつながりが切れるため、かえポン！導入（移行）前に済ませるか、複製しないモードでご利用ください。また、かえポン！のエラーについてお問い合わせいただく際は、原因特定のため① Unity の Console 画面のエラー文（Console 内をクリック → Ctrl+A → Ctrl+C で全文コピー）と、② エラー発生時の Unity 画面のスクリーンショットを添えてご連絡ください。",
+      "referenceLabel": null,
+      "updatedAt": "2026-12-22",
+      "appliesTo": [
+        "v1",
+        "v2"
+      ],
+      "keywords": [
+        "外部ツール",
+        "他ツール",
+        "併用",
+        "サポート範囲",
+        "保証",
+        "複製",
+        "Unpack",
+        "白い箱",
+        "Katachia",
+        "MeshEraser",
+        "Console",
+        "エラー",
+        "問い合わせ"
       ],
       "referenceUrl": null
     }
