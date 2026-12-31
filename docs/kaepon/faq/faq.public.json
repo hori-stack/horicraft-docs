@@ -2,7 +2,7 @@
   "meta": {
     "product": "かえポン！",
     "currentVersion": "v1.0.6",
-    "v2Status": "v1.1.0-beta.1（BOOTH購入者限定 先行β版）",
+    "v2Status": "v2（開発中）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
     "updatedAt": "2026-12-29"
@@ -11,7 +11,7 @@
     {
       "id": "FAQ-01",
       "category": "はじめかた・基本",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "自分で Prefab Variant を作るのと、何がちがいますか？",
       "answer": "基本の仕組みは Unity の Prefab Variant と同じで、手動でも組めます。かえポン！を使うと、衣装ごとのシーン・フォルダ・マテリアル複製を自動作成でき、サムネイル自動撮影やアップロード時の名前・サムネイル自動入力までまとめて管理できます。",
       "warning": null,
@@ -35,10 +35,10 @@
     {
       "id": "FAQ-02",
       "category": "移行・引っ越し",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "すでに改変済みのアバターがたくさんあります。全部移行しないとダメですか？自作の Prefab Variant も取り込めますか？",
       "answer": "全部を移行する必要はありません。これから作る改変から使い始められます。v1.0.6 は単体アバター 1 体を Base として取り込めますが、自作 Prefab Variant 群の親子構造には非対応です。",
-      "warning": "v1.1 先行βでは、親子構造のある自作 Variant 群を「既存データの移行」から取り込めます。Unpack 済みの単体アバターは「新規セットアップ」から登録してください。",
+      "warning": "現行の BOOTH 版（v1.0.6）には、すでに自作した Prefab Variant の親子構造をそのまま衣装（子）として取り込む機能はありません。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
@@ -50,18 +50,16 @@
         "移行",
         "Prefab Variant",
         "取り込み",
-        "親子",
-        "v1.1先行β",
-        "ALCOM"
+        "親子"
       ],
       "referenceUrl": null
     },
     {
       "id": "FAQ-03",
       "category": "移行・引っ越し",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "別の Unity プロジェクトにある改変済みアバターを持ってこられますか？",
-      "answer": "はい、持ってこられます。先に新しいプロジェクトへ元アバター・衣装・髪・ギミックなどのアセットをすべて入れ、改変済みアバターを Prefab として持ち込んでください。正常に表示されることを確認したうえで取り込みます（v1.0.6 は「改変済みデータの移行」、v1.1 先行βは単体なら「新規セットアップ」・親子 Variant 群なら「既存データの移行」）。",
+      "answer": "はい、持ってこられます。先に新しいプロジェクトへ元アバター・衣装・髪・ギミックなどのアセットをすべて入れ、改変済みアバターを Prefab として持ち込んでください。正常に表示されることを確認したうえで取り込みます（v1.0.6 は「改変済みデータの移行」）。",
       "warning": null,
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
@@ -82,7 +80,7 @@
     {
       "id": "FAQ-04",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "親（Base）と子（衣装）で、シェイプキーやサイズ、テクスチャ、ギミックを変えるとどこに影響しますか？",
       "answer": "親（Base）で保存した変更は全衣装へ反映され、子（衣装）での変更はその衣装だけに適用されます（衣装側で個別上書きした項目は衣装側が優先）。初期設定のまま作れば、アバター本体の肌・メイク・瞳も衣装ごとに独立して変えられます。",
       "warning": "後から着せた衣装の外部マテリアル（.mat）は自動複製されないため、色変え時は手動複製してください。本体用 Material Variant の Shader を変える際は、Parent を None にしてから変更してください。",
@@ -110,7 +108,7 @@
     {
       "id": "FAQ-05",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "「作業するアバター」の表示名はあとから変えられますか？",
       "answer": "はい、変えられます。初回セットアップ時の「フォルダ名」で自由に付けられるほか、「衣装一覧」タブで Base の「名前変更」をすると表示名も連動して変わります。",
       "warning": null,
@@ -132,10 +130,10 @@
     {
       "id": "FAQ-06",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "GestureManager は、衣装シーンを作るたびに毎回入れ直す必要がありますか？",
       "answer": "いいえ、不要です。Base シーンに GestureManager を置いて保存してから「新しい衣装の追加」をすると、新しい衣装シーンへ自動で引き継がれます。作成済みの衣装シーンには自動反映されないため、必要なシーンだけ個別に置いてください。",
-      "warning": "v1.0.6 以降（v1.1 先行β含む）は Hierarchy の並び順に関係なく安全に引き継がれます。v1.0.5 以前は最新版へ更新するか、アバターより下へ置いてください。",
+      "warning": "v1.0.6 以降は Hierarchy の並び順に関係なく安全に引き継がれます。v1.0.5 以前は最新版へ更新するか、アバターより下へ置いてください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
@@ -154,7 +152,7 @@
     {
       "id": "FAQ-07",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "FaceEmo と併用できますか？注意点はありますか？",
       "answer": "はい、併用できます。全衣装で共通の表情を使う場合は、Base（親）だけで FaceEmo を適用しておくと子衣装にも引き継がれます。既存の FaceEmo Prefab を Base に適用したときは、FaceEmo の RestoreMenu から設定を復元してください。",
       "warning": "Base に適用したあと子衣装側から FaceEmo を開き直すと、FaceEmo 側の仕様で子衣装の表情設定が初期化される場合があります。",
@@ -176,7 +174,7 @@
     {
       "id": "FAQ-08",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "Avatar Blink Fix（ABF）を入れた状態で移行したら、顔が消えてしまいました",
       "answer": "ABF のプレビュー中に Prefab 操作や保存を行うと、ABF 側の仕様で顔メッシュが空になることがあります。移行や Base 保存の前に ABF の「プレビューを終了」し、顔の SkinnedMeshRenderer の Mesh 欄が空（None）でないか確認してください。すでに消えた場合は、下の ABF 公式 FAQ の手順で戻せます（一時的に ABF を外して移行すると防げる場合もあります）。",
       "warning": null,
@@ -199,7 +197,7 @@
     {
       "id": "FAQ-09",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "複数衣装の一括アップロードに対応していますか？（CAU 等と併用できますか？）",
       "answer": "かえポン！本体に一括アップロード機能はありません。VRChat 公式 SDK の確認手順を安全に踏むため、1 体ずつアップロードする設計です。Continuous Avatar Uploader（CAU）などシーン単位の外部ツールを使う場合は、各衣装シーン内のアバターを個別に登録してください（Prefab 直接登録では衣装シーン側の変更が反映されません）。",
       "warning": "外部の一括アップロードツールとの実機併用は未検証です。テスト用スロットでお試しください。",
@@ -222,7 +220,7 @@
     {
       "id": "FAQ-10",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "1 つのプロジェクトで同じ Animator と BoneProxy を使い、全アバター・全衣装を切り替える構成に対応していますか？",
       "answer": "いいえ、専用対応の予定はありません。かえポン！はアバターごとの Base と、そこから派生する衣装シーン単位でかんたんに管理する用途に特化しています。",
       "warning": null,
@@ -244,7 +242,7 @@
     {
       "id": "FAQ-11",
       "category": "はじめかた・基本",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "英語など、日本語以外の言語に対応していますか？",
       "answer": "はい、日本語・English（英語）・简体中文（中国語）・한국어（韓国語）の 4 言語に対応しています。ウィンドウ右上の「Language」からいつでも切り替えられます（同梱マニュアルは日本語のみ）。",
       "warning": null,
@@ -269,7 +267,7 @@
     {
       "id": "FAQ-12",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.5以前（v1.0.6・v1.1先行βで修正済み）",
+      "targetVersion": "v1.0.5以前（v1.0.6で修正済み）",
       "question": "衣装を追加しても Scene が作られず、Base シーンにアバターが複製されてしまいます",
       "answer": "衣装名やフォルダ名の先頭・末尾に「.」（ピリオド）や空白、Windows 禁止記号（\\ / : * ? \" < > |）が入っていると処理が途中で止まります。これらを外した名前でお試しください。",
       "warning": "v1.0.6 以降では事前チェックで安全に中断するよう修正済みです。v1.0.5 以前は BOOTH から最新版へ上書き更新してください。",
@@ -292,10 +290,10 @@
     {
       "id": "FAQ-13",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.5以降 / v1.1先行β",
+      "targetVersion": "v1.0.5以降",
       "question": "セットアップ時に Avatar Optimizer（AAO）を自動で追加できますか？未導入でも動きますか？",
-      "answer": "はい、自動追加でき、AAO 未導入でも動きます。導入済みなら「AAO Trace and Optimize」と（体メッシュ特定時は）「Remove Mesh By BlendShape」を Base に追加します。ON/OFF は設定タブやセットアップの詳細設定から変更でき、v1.1 先行βでは MA Mesh Settings も既定 ON（後付け可）です。",
-      "warning": "体メッシュを特定できない場合は Remove Mesh By BlendShape を見送ります（手動追加可）。v1.1 先行βの既存 Variant 取り込み時は、元データ保護のため AAO を自動追加しません。",
+      "answer": "はい、自動追加でき、AAO 未導入でも動きます。導入済みなら「AAO Trace and Optimize」と（体メッシュ特定時は）「Remove Mesh By BlendShape」を Base に追加します。ON/OFF は設定タブやセットアップの詳細設定から変更できます。",
+      "warning": "体メッシュを特定できない場合は Remove Mesh By BlendShape を見送ります（手動追加可）。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
@@ -316,7 +314,7 @@
     {
       "id": "FAQ-14",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.5以前（v1.0.6・v1.1先行βで修正済み）",
+      "targetVersion": "v1.0.5以前（v1.0.6で修正済み）",
       "question": "セットアップや衣装追加でエラーが出て空のシーンになり、アバターが表示されない／「No Img」になります",
       "answer": "アバター内の Missing Script や壊れた参照（Broken text PPtr など）で Unity の保存が止まっています。Console の赤いエラーを確認し、壊れた箇所を直してから再度お試しください。",
       "warning": "元シーンのデータは消えていません。空のシーンを保存（Ctrl+S）せず元シーンを開き直してください。v1.0.6 以降では空シーンにならないよう修正済みのため、v1.0.5 以前は最新版へ更新してください。",
@@ -340,10 +338,10 @@
     {
       "id": "FAQ-15",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.5以前（v1.0.6・v1.1先行βで修正済み）",
+      "targetVersion": "v1.0.5以前（v1.0.6で修正済み）",
       "question": "衣装を追加したとき、新しい衣装シーンの Hierarchy にも Base が残ってしまいます",
       "answer": "データ破損ではないのでご安心ください。v1.0.5 以前で、Hierarchy の Base より上に別 Prefab（GestureManager 等）がある場合や Base が Unpack 済みの場合に起きる不具合でした。衣装シーンに残った Base は削除して問題ありません。",
-      "warning": "v1.0.6 以降（v1.1 先行β含む）で修正済みのため最新版へ更新してください。Base が白い箱（Prefab 解除）になっている場合は接続し直してください。",
+      "warning": "v1.0.6 以降で修正済みのため最新版へ更新してください。Base が白い箱（Prefab 解除）になっている場合は接続し直してください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
@@ -367,10 +365,10 @@
     {
       "id": "FAQ-16",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "ScaleEditor 等の体型変更ツールやプレビュー系ツール使用後に「選択した変更を保存」を押すと、体や服が消える・変形する・終わらない",
       "answer": "複雑な変更を v1.0.6 以前の個別保存で反映すると、処理が極端に長引いたり参照が崩れたりします。Hierarchy で Base を選び、Blueprint ID が空であることを確認したうえで、Inspector 右上の「Overrides → Apply All」から一括保存してください。ABF などのプレビュー系ツールは事前に「確定」または「プレビュー終了」を済ませてから保存します。",
-      "warning": "v1.1 先行βでは変更プレビュー確認後に Unity 標準の一括 Apply で反映し、Blueprint ID 保護と NDMF プレビュー除外も自動で行います（不要な変更は反映前に戻してください）。",
+      "warning": null,
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
@@ -401,9 +399,9 @@
     {
       "id": "FAQ-17",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "VRChat SDK やツールを更新したら、アバターが表示されなくなりました（洋服だけ横倒しで残る／Missing Prefab）",
-      "answer": "かえポン！でデータが消えたわけではありません。SDK や外部ギミックの更新で参照切れが起きると、Base から衣装へ連鎖して素体が消えることがあります。Base Prefab（v1.1 は Nodes > Base、v1.0.x は 00_Base > 02_Variant）を選び、Inspector の赤エラーにある欠損部品名を確認して該当ツールを再導入・版数調整してください。",
+      "answer": "かえポン！でデータが消えたわけではありません。SDK や外部ギミックの更新で参照切れが起きると、Base から衣装へ連鎖して素体が消えることがあります。Base Prefab（00_Base > 02_Variant）を選び、Inspector の赤エラーにある欠損部品名を確認して該当ツールを再導入・版数調整してください。",
       "warning": "崩れた状態のシーンを上書き保存（Ctrl+S）しないでください。なお SDK 3.10.7 / MA 1.20.0 / NDMF 1.15.3 環境で、かえポン！本体（v1.0.6）に異常がないことを確認済みです。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
@@ -428,9 +426,9 @@
     {
       "id": "FAQ-18",
       "category": "はじめかた・基本",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "セットアップや移行を実行したら、Hierarchy から元のアバターや改変データが全部消えてしまいました",
-      "answer": "元のデータや元シーンは消えていません。完了後に新しく作った Base 専用シーンへ自動で切り替わっただけです。元に戻るには、Project 検索欄に「t:Scene」と入力し、元のシーン（SampleScene 等）をダブルクリックしてください。v1.1 先行βでは完了直後に「元のシーンを開く」案内が出ます（削除項目はごみ箱から復元可：FAQ-25）。",
+      "answer": "元のデータや元シーンは消えていません。完了後に新しく作った Base 専用シーンへ自動で切り替わっただけです。元に戻るには、Project 検索欄に「t:Scene」と入力し、元のシーン（SampleScene 等）をダブルクリックしてください。",
       "warning": "エラー時や空シーンのときは上書き保存（Ctrl+S）せず、v1.0.6 の「全削除」も衣装ごと消えるためむやみに押さないでください。未保存の「Untitled」シーンは残らないため、必ず事前のシーン保存とバックアップを取ってください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
@@ -456,9 +454,9 @@
     {
       "id": "FAQ-19",
       "category": "移行・引っ越し",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "移行が終わったら、元のシーンの Hierarchy に並べていたアバターは消していいですか？",
-      "answer": "しばらく保険としてそのまま残しておくのがおすすめです。移行時は元アバターを複製して 00_KaePon 内に新しい Base を作るため、移行後は元シーンのアバターと切り離されています。動作確認後に元シーンを整理して問題ありません（v1.1 先行βも同様にコピー作成）。",
+      "answer": "しばらく保険としてそのまま残しておくのがおすすめです。移行時は元アバターを複製して 00_KaePon 内に新しい Base を作るため、移行後は元シーンのアバターと切り離されています。動作確認後に元シーンを整理して問題ありません。",
       "warning": "消してよいのは「元シーン（Hierarchy）上のアバター」だけです。Project 内の元アバター本体（FBX）や衣装・髪・ギミックの元フォルダは参照しているため、絶対に削除しないでください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
@@ -481,7 +479,7 @@
     {
       "id": "FAQ-20",
       "category": "はじめかた・基本",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "元アバターに素体がない場合（デフォルト衣装が一体型など）でも使えますか？",
       "answer": "はい、使えます。かえポン！は「共通の土台（Base）」から衣装やバリエーションを管理するツールです。デフォルト衣装を衣装側で非表示にして着せ替えたり、別素体との組み合わせや、色変え・髪型・小物違いだけの管理にも使えます。",
       "warning": "特殊な体メッシュ構成では安全のため「AAO Remove Mesh By BlendShape」の自動追加がスキップされることがありますが、本体機能には影響しません（必要に応じて手動追加可）。",
@@ -505,15 +503,14 @@
     {
       "id": "FAQ-21",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.6（v1.1先行βで自動保護済み）",
+      "targetVersion": "v1.0.6",
       "question": "「画像変更」で設定したサムネイルが、シーンを切り替えると自動で元に戻ってしまいます",
-      "answer": "v1.0.6 では初期設定の自動更新が画像を上書きしているためです。「設定」タブで「シーン切り替え時にサムネイルを毎回自動更新する」のチェックを外し、もう一度「画像変更」を設定してください（撮り直しは「撮影」ボタンで手動実行可）。v1.1 先行βでは手動設定したサムネイルが自動保護されます。",
-      "warning": "上書きされた画像も消えておらず、衣装フォルダ内（旧版は 03_Thumbnail）に「_History_001.png」等の履歴として残っています。",
+      "answer": "v1.0.6 では初期設定の自動更新が画像を上書きしているためです。「設定」タブで「シーン切り替え時にサムネイルを毎回自動更新する」のチェックを外し、もう一度「画像変更」を設定してください（撮り直しは「撮影」ボタンで手動実行可）。",
+      "warning": "上書きされた画像自体は削除されておらず、該当衣装フォルダ内の「03_Thumbnail」フォルダに「（衣装名）_History_001.png」などの名前で履歴として残っています。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
-        "v1",
-        "v2"
+        "v1"
       ],
       "keywords": [
         "画像変更",
@@ -533,7 +530,7 @@
     {
       "id": "FAQ-22",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "外部ツールや外部ギミックと併用できますか？サポート範囲はどこまでですか？",
       "answer": "アバターを複製・Prefab 解除（白い箱）にしない一般的な非破壊ツールなら基本併用できます。かえポン！本体起因の不具合と HoriCraft 製品同士（MeshEraser・Katachia 等）の併用はサポート対象ですが、他社ツール併用による不具合・個別復旧は保証対象外です。",
       "warning": "複製や Prefab 解除を行うツールは導入前に済ませるか、複製しないモードでお使いください。エラー時の確認・連絡手順は FAQ-28 をご覧ください。",
@@ -561,100 +558,16 @@
       "referenceUrl": null
     },
     {
-      "id": "FAQ-23",
-      "category": "移行・引っ越し",
-      "targetVersion": "v1.1.0-beta.1",
-      "question": "v1.1.0-beta.1（BOOTH 購入者限定 先行β版）の導入方法と、旧版（v1.0.x）からの移行手順は？",
-      "answer": "Unity を閉じて ZIP を展開し、Packages/com.horicraft.kaepon/package.json になるよう配置します（Assets/ 配置・フォルダ二重化・版数付き名は不可）。v1.0.4〜v1.0.6 は残したまま Unity を起動し、移行画面（出なければ「HoriCraft → かえポン！ v1.1 移行」）で移行します。旧プログラムのみ OS ごみ箱へ移り、アバターデータは保護されます。",
-      "warning": "v1.0.0〜v1.0.3 で自動移行が止まった場合は、バックアップ後に Assets/HoriCraft/KaePon/Editor 内の旧ファイルだけプロジェクト外へ移動・削除してください（Assets 内移動不可）。Assets/HoriCraft 全体・MeshEraser・アバターデータは絶対に削除しないでください。",
-      "referenceLabel": null,
-      "updatedAt": "2026-12-29",
-      "appliesTo": [
-        "v2"
-      ],
-      "keywords": [
-        "導入",
-        "ZIP",
-        "Packages",
-        "旧版",
-        "移行",
-        "インストール"
-      ],
-      "referenceUrl": null
-    },
-    {
-      "id": "FAQ-24",
-      "category": "衣装づくり・管理",
-      "targetVersion": "v1.1.0-beta.1",
-      "question": "「ベースから部品を取り除く」機能はあとから元に戻せますか？",
-      "answer": "はい、直後なら戻せます。Ctrl+Z では戻せませんが実行前に自動バックアップされるため、「管理 ▾ → 直前の反映を戻す」で復元できます。着脱したい小物は削除せず非表示がおすすめです。",
-      "warning": null,
-      "referenceLabel": null,
-      "updatedAt": "2026-12-29",
-      "appliesTo": [
-        "v2"
-      ],
-      "keywords": [
-        "部品",
-        "削除",
-        "復元",
-        "バックアップ",
-        "Undo"
-      ],
-      "referenceUrl": null
-    },
-    {
-      "id": "FAQ-25",
-      "category": "衣装づくり・管理",
-      "targetVersion": "v1.1.0-beta.1",
-      "question": "削除した衣装やアバターを OS のごみ箱から復元するには？",
-      "answer": "OS のごみ箱で対象フォルダを右クリックし「元に戻す」を選びます。戻したあと、かえポン！で衣装は「管理 ▾ → 削除した項目を復元」、アバターは「設定 → 既存データを一覧に戻す」、旧版（v1 互換）衣装は「衣装一覧 → 更新」を押すと一覧に戻ります。",
-      "warning": "Unity の画面へドラッグ＆ドロップして戻さないでください。GUID が変わり読み込めなくなります。",
-      "referenceLabel": null,
-      "updatedAt": "2026-12-29",
-      "appliesTo": [
-        "v2"
-      ],
-      "keywords": [
-        "ごみ箱",
-        "復元",
-        "削除",
-        "GUID"
-      ],
-      "referenceUrl": null
-    },
-    {
-      "id": "FAQ-26",
-      "category": "移行・引っ越し",
-      "targetVersion": "v1.1.0-beta.1",
-      "question": "旧版（v1.0）で作ったアバターに「ベースから部品を取り除く」などの v1.1 機能が表示されません",
-      "answer": "旧版データは安全のため「旧版（v1.0）互換モード」で開く仕様です。v1.1 専用機能を使うには、設定タブの「旧版（v1.0.x）データ移行」から最新形式へコピー移行してください（元の v1 データは消えずに残ります）。",
-      "warning": null,
-      "referenceLabel": null,
-      "updatedAt": "2026-12-29",
-      "appliesTo": [
-        "v2"
-      ],
-      "keywords": [
-        "互換モード",
-        "旧版",
-        "コピー移行",
-        "部品"
-      ],
-      "referenceUrl": null
-    },
-    {
       "id": "FAQ-27",
       "category": "衣装づくり・管理",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "水着やパジャマなど一部の衣装だけ、サムネイルのアップロード時に「Failed to upload file」で失敗します",
-      "answer": "自動撮影したバストアップ画像が、VRChat 側の自動画像審査（content violation）に引っかかっている可能性が高いです。①「画像変更」で顔中心や引きの画像に変える（v1.0.6 は設定タブの自動更新チェックも OFF、v1.1 先行βは自動保護）、または ② 設定タブで「名前・サムネイルをSDKパネルに自動入力する」を OFF にして SDK 側から設定すると回避できます。",
+      "answer": "自動撮影したバストアップ画像が、VRChat 側の自動画像審査（content violation）に引っかかっている可能性が高いです。①「画像変更」で顔中心や引きの画像に変える（v1.0.6 は設定タブの自動更新チェックも OFF）、または ② 設定タブで「名前・サムネイルをSDKパネルに自動入力する」を OFF にして SDK 側から設定すると回避できます。",
       "warning": "他衣装が通り 1 衣装だけ失敗する場合は VRChat 側の画像審査が原因です。自動撮影の比率・構図（1:1 バストアップ）は変更予定がありません。確認用に SDK の「API Logging Enabled」を ON にした場合は、確認後 OFF へ戻してください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
-        "v1",
-        "v2"
+        "v1"
       ],
       "keywords": [
         "Failed to upload file",
@@ -676,15 +589,14 @@
     {
       "id": "FAQ-28",
       "category": "他ツール併用・対応範囲",
-      "targetVersion": "v1.0.6 / v1.1先行β",
+      "targetVersion": "v1.0.6",
       "question": "エラーが出たとき・お問い合わせ前に確認すべきことはありますか？（30秒チェック）",
       "answer": "まず次の 3 点をご確認ください。① Console 右上の白い吹き出しを OFF にして赤いエラーだけ表示する。② アップロード失敗時は SDK の「API Logging Enabled」を ON にして再試行する（確認後 OFF へ戻す）。③ Global Collider 上限超過・content violation・This file was already uploaded・[MA-0017] 等は他社ツールや VRChat 側の制限です。",
       "warning": "解決しない場合は、① 赤いエラー行をクリック→下段を全コピー（Ctrl+A → Ctrl+C、Windows ユーザー名は伏せて可。BOOTH 文字数超過時は分割送信または公式XのDM） ② エラー発生時の Unity 画面全体スクショ ③ かえポン！のバージョン、を添えてご連絡ください。",
       "referenceLabel": null,
       "updatedAt": "2026-12-29",
       "appliesTo": [
-        "v1",
-        "v2"
+        "v1"
       ],
       "keywords": [
         "エラー",
