@@ -644,6 +644,32 @@
         "オーバーライド"
       ],
       "referenceUrl": null
+    },
+    {
+      "id": "FAQ-30",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.6",
+      "question": "何も触っていないのに「変更されたプロパティ」に特定のボーン（Wrist_support 等）が出続け、保存しても消えません",
+      "answer": "手首などの補助ボーンに付いている Constraint（回転追従）が Unity の編集画面で自動計算を続けているためで、かえポン！の不具合ではありません。見た目やアップロードへの影響もないため、そのままチェックを外して無視して問題ありません。",
+      "warning": "Unity 標準の Inspector の「Overrides」でも同じように表示される現象です。ほかに自分で変更した項目だけを保存したい場合は、該当ボーンのチェックを外した状態で「選択した変更を保存（全衣装に反映）」を押してください。",
+      "referenceLabel": null,
+      "updatedAt": "2027-01-02",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "Wrist_support",
+        "補助ボーン",
+        "Constraint",
+        "変更されたプロパティ",
+        "消えない",
+        "出続ける",
+        "Overrides",
+        "回転追従",
+        "選択した変更を保存",
+        "チェックを外す"
+      ],
+      "referenceUrl": null
     }
   ]
 }
