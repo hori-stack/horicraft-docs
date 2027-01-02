@@ -5,7 +5,7 @@
     "v2Status": "v2（開発中）",
     "boothUrl": "https://horicraft.booth.pm/items/8319416",
     "publicFaqUrl": "https://hori-stack.github.io/horicraft-docs/kaepon/faq/",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2027-01-02"
   },
   "items": [
     {
@@ -613,6 +613,35 @@
         "スクショ",
         "Ctrl+A",
         "X DM"
+      ],
+      "referenceUrl": null
+    },
+    {
+      "id": "FAQ-29",
+      "category": "衣装づくり・管理",
+      "targetVersion": "v1.0.6",
+      "question": "Base シーンで髪型や小物を削除して保存したのに、新しく衣装を作ると消したはずの部品が残ってしまいます",
+      "answer": "v1.0.6 の「選択した変更を保存」は、追加やプロパティ変更のみを反映し、オブジェクトの削除は反映しない仕様のためです。いちばん安全なのは、削除ではなく Inspector のチェックを外して「非表示」にしてから「選択した変更を保存」する方法です。",
+      "warning": "あとから Base に追加した部品を完全に消したい場合は、「00_Base > 02_Variant」内の Base Prefab をダブルクリックで開き、直接削除して保存してください（Base の Blueprint ID が空かも確認推奨）。元アバター原本に最初から入っている部品は Unity の仕様上削除できないため、非表示でお使いください。",
+      "referenceLabel": null,
+      "updatedAt": "2027-01-02",
+      "appliesTo": [
+        "v1"
+      ],
+      "keywords": [
+        "髪型",
+        "小物",
+        "削除",
+        "残る",
+        "復活",
+        "Base",
+        "ベース",
+        "選択した変更を保存",
+        "非表示",
+        "00_Base",
+        "02_Variant",
+        "Base Prefab",
+        "オーバーライド"
       ],
       "referenceUrl": null
     }
